@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clear Pro - 儿童眼轴发育与近视追踪系统 V4.2</title>
+<title>Clear Pro - 儿童眼轴发育与近视追踪系统 V4.2.1</title>
 <meta name="theme-color" content="#2563EB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -729,7 +729,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;padding:1px 5p
     <button class="btn-sm profile-manage-btn" onclick="app.ui.showProfileManage()" style="margin:0;border:none;padding:4px 8px;min-height:auto">管理</button>
   </div>
 </div>
-<div class="header-actions"><span class="version-pill" id="versionPill">V4.2</span><button class="theme-toggle" onclick="app.theme.toggle()" title="切换深浅色" aria-label="切换深浅色"></button></div>
+<div class="header-actions"><span class="version-pill" id="versionPill">V4.2.1</span><button class="theme-toggle" onclick="app.theme.toggle()" title="切换深浅色" aria-label="切换深浅色"></button></div>
 </div></header>
 
 <main class="main">
@@ -775,8 +775,8 @@ kbd{display:inline-flex;align-items:center;justify-content:center;padding:1px 5p
 <div class="form-group"><label>孩子姓名</label><input type="text" id="childName" placeholder="请输入姓名" oninput="app.profiles._debouncedNameSync()" onchange="app.profiles.saveCurrent()"></div>
 <div class="form-group"><label>性别</label><select id="childGender" onchange="app.profiles.saveCurrent();app.ui.refresh()"><option value="male">男</option><option value="female">女</option></select></div>
 <div class="form-group"><label>出生日期</label><input type="date" id="childDOB" onchange="app.profiles.saveCurrent();app.ui.refresh()"><span class="field-hint ok" id="dobHint"></span></div>
-<div class="form-group"><label style="display:flex;align-items:center;gap:4px">角膜曲率K1(可选)<div class="k-tooltip-wrap"><span class="k-tooltip-icon" tabindex="0">?</span><div class="k-tooltip-box"><strong>什么是角膜曲率 K 值？</strong>来自验光单上的「K1」和「K2」，单位 D（屈光度）。填入后可自动计算 AL/CR 比值，帮助评估眼轴与眼球形态匹配程度。示例：K1 = 43.50，K2 = 44.00</div></div></label><input type="number" id="k1" placeholder="如 43.50" step="0.01" onchange="app.profiles.saveCurrent();app.ui.refresh()"><span class="field-hint ok">通常来自角膜曲率检查单</span></div>
-<div class="form-group"><label>角膜曲率K2(可选)</label><input type="number" id="k2" placeholder="如 44.00" step="0.01" onchange="app.profiles.saveCurrent();app.ui.refresh()"><span class="field-hint ok">用于计算轴率比 AL/CR，可不填</span></div>
+<div class="form-group"><label style="display:flex;align-items:center;gap:4px">角膜曲率K1(可选)<div class="k-tooltip-wrap"><span class="k-tooltip-icon" tabindex="0">?</span><div class="k-tooltip-box"><strong>什么是角膜曲率 K 值？</strong>来自验光单上的「K1」和「K2」，单位 D（屈光度）。填入后可自动计算 AL/CR 比值，帮助评估眼轴与眼球形态匹配程度。示例：K1 = 43.50，K2 = 44.00</div></div></label><input type="text" id="k1" inputmode="decimal" placeholder="如 43.50" autocomplete="off" oninput="app.ui.sanitizeDecimalInput(this)" onchange="app.profiles.saveCurrent();app.ui.refresh()"><span class="field-hint ok">通常来自角膜曲率检查单</span></div>
+<div class="form-group"><label>角膜曲率K2(可选)</label><input type="text" id="k2" inputmode="decimal" placeholder="如 44.00" autocomplete="off" oninput="app.ui.sanitizeDecimalInput(this)" onchange="app.profiles.saveCurrent();app.ui.refresh()"><span class="field-hint ok">用于计算轴率比 AL/CR，可不填</span></div>
 </div></div>
 
 <div class="card card-stagger-3 no-print" id="formCard">
@@ -793,13 +793,13 @@ kbd{display:inline-flex;align-items:center;justify-content:center;padding:1px 5p
 <div class="eye-data-section">
 <div>
 <div class="eye-title od-title">右眼 OD</div>
-<div class="form-group"><label style="color:var(--text-main);font-weight:600">眼轴长度 mm *</label><input type="number" id="rAL" tabindex="2" inputmode="decimal" placeholder="如 23.15" step="0.01" onkeydown="if(['e','E','+'].includes(event.key)) event.preventDefault()" oninput="app.validator.field(this,18,32,'rALHint');app.ui.calcSE()"><span class="field-hint" id="rALHint"></span></div>
+<div class="form-group"><label style="color:var(--text-main);font-weight:600">眼轴长度 mm *</label><input type="text" id="rAL" tabindex="2" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="如 23.15" oninput="app.ui.sanitizeDecimalInput(this);app.validator.field(this,18,32,'rALHint');app.ui.calcSE()"><span class="field-hint" id="rALHint"></span></div>
 <div class="form-grid" style="gap:10px"><div class="form-group"><label>球镜 Sph</label><input type="text" inputmode="decimal" id="rSph" tabindex="4" placeholder="如 -1.50 或 -150" oninput="app.validator.powerField(this,CONFIG.SPH_MIN,CONFIG.SPH_MAX,'rSphHint');app.ui.calcSE()"><span class="field-hint" id="rSphHint"></span></div><div class="form-group"><label>柱镜 Cyl</label><input type="text" inputmode="decimal" id="rCyl" tabindex="6" placeholder="如 -0.50 或 -50" oninput="app.validator.powerField(this,CONFIG.CYL_MIN,CONFIG.CYL_MAX,'rCylHint');app.ui.calcSE()"><span class="field-hint" id="rCylHint"></span></div></div>
 <div class="se-display" id="rSEDisplay"></div>
 </div>
 <div>
 <div class="eye-title os-title">左眼 OS</div>
-<div class="form-group"><label style="color:var(--text-main);font-weight:600">眼轴长度 mm *</label><input type="number" id="lAL" tabindex="3" inputmode="decimal" placeholder="如 23.20" step="0.01" onkeydown="if(['e','E','+'].includes(event.key)) event.preventDefault()" oninput="app.validator.field(this,18,32,'lALHint');app.ui.calcSE()"><span class="field-hint" id="lALHint"></span></div>
+<div class="form-group"><label style="color:var(--text-main);font-weight:600">眼轴长度 mm *</label><input type="text" id="lAL" tabindex="3" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="如 23.20" oninput="app.ui.sanitizeDecimalInput(this);app.validator.field(this,18,32,'lALHint');app.ui.calcSE()"><span class="field-hint" id="lALHint"></span></div>
 <div class="form-grid" style="gap:10px"><div class="form-group"><label>球镜 Sph</label><input type="text" inputmode="decimal" id="lSph" tabindex="5" placeholder="如 -1.25 或 -125" oninput="app.validator.powerField(this,CONFIG.SPH_MIN,CONFIG.SPH_MAX,'lSphHint');app.ui.calcSE()"><span class="field-hint" id="lSphHint"></span></div><div class="form-group"><label>柱镜 Cyl</label><input type="text" inputmode="decimal" id="lCyl" tabindex="7" placeholder="如 -0.75 或 -75" oninput="app.validator.powerField(this,CONFIG.CYL_MIN,CONFIG.CYL_MAX,'lCylHint');app.ui.calcSE()"><span class="field-hint" id="lCylHint"></span></div></div>
 <div class="se-display" id="lSEDisplay"></div>
 </div>
@@ -902,7 +902,15 @@ const REF = {
   girl: [{a:3,v:21.40},{a:4,v:21.80},{a:5,v:22.10},{a:6,v:22.35},{a:7,v:22.60},{a:8,v:22.80},{a:9,v:23.00},{a:10,v:23.20},{a:11,v:23.35},{a:12,v:23.50},{a:13,v:23.60},{a:14,v:23.70},{a:18,v:23.85}]
 };
 
-const $ = (sel) => document.querySelector(sel);
+const $ = (sel) => {
+  if(!sel) return null;
+  if(typeof sel !== 'string') return sel;
+  const key = sel.trim();
+  if(!key) return null;
+  // 兼容旧代码：既支持 $('#id')，也支持 $('id')。
+  if(!/^[#.\[:]/.test(key)) return document.getElementById(key) || document.querySelector(key);
+  return document.querySelector(key);
+};
 const $$ = (sel) => document.querySelectorAll(sel);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 const pad2 = (n) => String(n).padStart(2,'0');
@@ -1049,7 +1057,7 @@ class IDBStore {
 
 
 const parsePowerX100 = (v) => {
-  const raw=(v===undefined||v===null)?'':String(v).trim().replace(/[dDＤ]/g,'').replace('＋','+').replace('－','-');
+  const raw=(v===undefined||v===null)?'':String(v).trim().replace(/[，。]/g,'.').replace(/[dDＤ]/g,'').replace('＋','+').replace('－','-');
   if(raw===''||raw==='-') return null;
   const num=parseFloat(raw);
   if(isNaN(num)) return NaN;
@@ -1224,8 +1232,10 @@ class ProfileManager {
         try{ const r=JSON.parse(oldRecords); if(r.length) await this.storage.saveRecords('default',r); }catch(e){}
       }
     } else {
-      this.list=meta.list;
-      this.currentId=meta.active||'default';
+      this.list=(Array.isArray(meta.list)?meta.list:[]).filter(Boolean).map(p=>({id:p.id||uid(),name:p.name||'默认档案',gender:p.gender||'male',dob:p.dob||'',k1:p.k1||'',k2:p.k2||'',...p}));
+      if(!this.list.length) this.list=[{id:'default',name:'默认档案',gender:'male',dob:'',k1:'',k2:''}];
+      this.currentId=meta.active||this.list[0].id||'default';
+      if(!this.list.some(p=>p.id===this.currentId)) this.currentId=this.list[0].id;
     }
     this.renderSelect();
     await this.loadCurrent();
@@ -1279,12 +1289,19 @@ class ProfileManager {
       Toast.show(`已切换至：${this.getCurrent().name}`,'info');
     }catch(e){ console.warn('[Profile] switch:',e); Toast.show('切换档案失败，请重试','error'); }
   }
-  getCurrent(){ return this.list.find(p=>p.id===this.currentId)||this.list[0]; }
+  getCurrent(){
+    if(!Array.isArray(this.list)) this.list=[];
+    let p=this.list.find(p=>p&&p.id===this.currentId)||this.list.find(Boolean);
+    if(!p){ p={id:'default',name:'默认档案',gender:'male',dob:'',k1:'',k2:''}; this.list=[p]; this.currentId='default'; }
+    p.gender=p.gender||'male'; p.name=p.name||'默认档案'; p.dob=p.dob||''; p.k1=p.k1||''; p.k2=p.k2||'';
+    return p;
+  }
   async saveCurrent(){
     try{
       const p=this.getCurrent();
-      p.name=$('#childName').value.trim(); p.gender=$('#childGender').value; p.dob=$('#childDOB').value.trim();
-      p.k1=$('#k1').value.trim(); p.k2=$('#k2').value.trim();
+      const nameEl=$('#childName'), genderEl=$('#childGender'), dobEl=$('#childDOB'), k1El=$('#k1'), k2El=$('#k2');
+      p.name=(nameEl?.value||'').trim()||p.name||'默认档案'; p.gender=genderEl?.value||p.gender||'male'; p.dob=(dobEl?.value||'').trim();
+      p.k1=(k1El?.value||'').trim(); p.k2=(k2El?.value||'').trim();
       await this.storage.saveProfile(this.currentId,p);
       await this.storage.setMeta('profiles',{list:this.list,active:this.currentId});
       this.renderSelect();
@@ -1294,7 +1311,7 @@ class ProfileManager {
   // debounced name sync — called oninput on childName field
   _debouncedNameSync=debounce(async()=>{
     try{
-      const p=this.getCurrent(); p.name=($('#childName').value||'').trim()||p.name;
+      const p=this.getCurrent(); const nameEl=$('#childName'); p.name=(nameEl?.value||'').trim()||p.name||'默认档案';
       await this.storage.saveProfile(this.currentId,p);
       await this.storage.setMeta('profiles',{list:this.list,active:this.currentId});
       this.renderSelect();
@@ -1303,8 +1320,9 @@ class ProfileManager {
   async loadCurrent(){
     try{
       const p=await this.storage.getProfile(this.currentId)||this.getCurrent();
-      $('#childName').value=p.name||''; $('#childGender').value=p.gender||'male'; $('#childDOB').value=p.dob||'';
-      $('#k1').value=p.k1||''; $('#k2').value=p.k2||'';
+      const nameEl=$('#childName'), genderEl=$('#childGender'), dobEl=$('#childDOB'), k1El=$('#k1'), k2El=$('#k2');
+      if(nameEl) nameEl.value=p.name||''; if(genderEl) genderEl.value=p.gender||'male'; if(dobEl) dobEl.value=p.dob||'';
+      if(k1El) k1El.value=p.k1||''; if(k2El) k2El.value=p.k2||'';
     }catch(e){ console.warn('[Profile] loadCurrent:',e); }
   }
   async createFromModal(){
@@ -1503,35 +1521,44 @@ class BatchImporter {
 }
 
 class Validator {
+  _setHint(hid,msg='',type='ok'){
+    const h=$(hid);
+    if(!h) return;
+    h.textContent=msg;
+    h.className=`field-hint ${type}`;
+  }
   date(ed,dob){
-    const h=$('#dateHint'); if(!ed){ h.textContent='请填写日期'; h.className='field-hint error'; return false; }
-    if(!isDateStr(ed)){ h.textContent='日期格式无效'; h.className='field-hint error'; return false; }
-    if(toDate(ed)>toDate(todayStr())){ h.textContent='不能晚于今天'; h.className='field-hint error'; return false; }
-    if(dob&&(!isDateStr(dob)||toDate(ed)<toDate(dob))){ h.textContent='不能早于出生日'; h.className='field-hint error'; return false; }
-    h.textContent=''; h.className='field-hint ok'; return true;
+    if(!ed){ this._setHint('dateHint','请填写日期','error'); return false; }
+    if(!isDateStr(ed)){ this._setHint('dateHint','日期格式无效','error'); return false; }
+    if(toDate(ed)>toDate(todayStr())){ this._setHint('dateHint','不能晚于今天','error'); return false; }
+    if(dob&&(!isDateStr(dob)||toDate(ed)<toDate(dob))){ this._setHint('dateHint','不能早于出生日','error'); return false; }
+    this._setHint('dateHint','','ok'); return true;
   }
   field(inp,min,max,hid){
-    const h=$(hid), raw=inp.value;
-    if(raw===''){ inp.classList.remove('input-error'); h.textContent=''; h.className='field-hint ok'; return true; }
+    if(!inp) return false;
+    const raw=(inp.value||'').trim();
+    if(raw===''){ inp.classList.remove('input-error'); this._setHint(hid,'','ok'); return true; }
     const v=parseFloat(raw);
-    if(isNaN(v)){ inp.classList.add('input-error'); h.textContent='请输入数字'; h.className='field-hint error'; return false; }
-    if(v<min||v>max){ inp.classList.add('input-error'); h.textContent=`范围(${min}~${max})`; h.className='field-hint error'; return false; }
-    inp.classList.remove('input-error'); h.textContent='OK'; h.className='field-hint ok'; return true;
+    if(isNaN(v)){ inp.classList.add('input-error'); this._setHint(hid,'请输入数字','error'); return false; }
+    if(v<min||v>max){ inp.classList.add('input-error'); this._setHint(hid,`范围(${min}~${max})`,'error'); return false; }
+    inp.classList.remove('input-error'); this._setHint(hid,'OK','ok'); return true;
   }
   powerField(inp,min,max,hid){
-    const h=$(hid), raw=(inp.value||'').trim();
-    if(raw===''){ inp.classList.remove('input-error'); h.textContent=''; h.className='field-hint ok'; return true; }
+    if(!inp) return false;
+    const raw=(inp.value||'').trim();
+    if(raw===''){ inp.classList.remove('input-error'); this._setHint(hid,'','ok'); return true; }
     const v=parsePowerX100(raw);
-    if(isNaN(v)){ inp.classList.add('input-error'); h.textContent='请输入数字，如 -1.50 或 -150'; h.className='field-hint error'; return false; }
-    if(v<min||v>max){ inp.classList.add('input-error'); h.textContent=`范围 ${formatPowerD(min)} ~ ${formatPowerD(max)}`; h.className='field-hint error'; return false; }
-    inp.classList.remove('input-error'); h.textContent=`已识别为 ${formatPowerD(v)}`; h.className='field-hint ok'; return true;
+    if(v===null){ inp.classList.remove('input-error'); this._setHint(hid,'','ok'); return true; }
+    if(isNaN(v)){ inp.classList.add('input-error'); this._setHint(hid,'请输入数字，如 -1.50 或 -150','error'); return false; }
+    if(v<min||v>max){ inp.classList.add('input-error'); this._setHint(hid,`范围 ${formatPowerD(min)} ~ ${formatPowerD(max)}`,'error'); return false; }
+    inp.classList.remove('input-error'); this._setHint(hid,`已识别为 ${formatPowerD(v)}`,'ok'); return true;
   }
   numberValue(id,min,max,required,label){
-    const el=$(`#${id}`), raw=(el.value||'').trim();
+    const el=$(`#${id}`), raw=(el?.value||'').trim();
     if(!raw&&!required) return null;
     const v=parseFloat(raw);
     const ok=raw!==''&&!isNaN(v)&&v>=min&&v<=max;
-    el.classList.toggle('input-error',!ok);
+    if(el) el.classList.toggle('input-error',!ok);
     if(!ok) throw new Error(`${label}需在 ${min}~${max} 范围内`);
     return v;
   }
@@ -1665,7 +1692,8 @@ class ChartManager {
       return;
     }
     if(box) box.classList.remove('unavailable');
-    const ctx=$('#alChart').getContext('2d'), gender=app.profiles.getCurrent().gender||'male', gl=gender==='female'?'女':'男', cc=this.getColors();
+    const chartEl=$('#alChart'), ctx=chartEl?chartEl.getContext('2d'):null, gender=(app.profiles?.getCurrent?.()?.gender)||'male', gl=gender==='female'?'女':'男', cc=this.getColors();
+    if(!ctx) return;
     const records=app.records.records;
 
     // 空状态：无记录时显示引导插画
@@ -1708,7 +1736,7 @@ class ChartManager {
                 const ageMatch=xLabel.match(/\((\d+\.?\d*)岁\)/);
                 if(ageMatch){
                   const age=parseFloat(ageMatch[1]);
-                  const gender=app.profiles.getCurrent().gender||'male';
+                  const gender=(app.profiles?.getCurrent?.()?.gender)||'male';
                   const std=MedicalCalc.getStd(age,gender);
                   const delta=val-std;
                   const sign=delta>=0?'+':'';
@@ -1798,7 +1826,7 @@ class ChartManager {
     const emptyEl=$('#chartEmptyState');
     if(!records.length){ if(emptyEl) emptyEl.style.display='flex'; return; }
     if(emptyEl) emptyEl.style.display='none';
-    const gender=app.profiles.getCurrent().gender||'male', cc=this.getColors();
+    const gender=(app.profiles?.getCurrent?.()?.gender)||'male', cc=this.getColors();
     const labels=records.map(r=>`${r.date}\n(${r.age}岁)`);
     const renderSingle=(canvasId,dataArr,color,label,existingInst,instKey)=>{
       const ctx=$(canvasId)?.getContext('2d'); if(!ctx) return null;
@@ -1832,29 +1860,37 @@ class ChartManager {
 
 class UIManager {
   constructor(){ this.renderHistory=debounce(this._renderHistory.bind(this),100); }
+  sanitizeDecimalInput(inp, allowNegative=false){
+    if(!inp) return;
+    let v=(inp.value||'').replace(/[，。]/g,'.').replace(/＋/g,'+').replace(/－/g,'-');
+    v=v.replace(allowNegative?/[^0-9.\-]/g:/[^0-9.]/g,'');
+    if(allowNegative){ v=v.replace(/(?!^)-/g,''); }
+    v=v.replace(/(\..*)\./g,'$1');
+    inp.value=v;
+  }
   refresh(){ this.renderOverview(); this.renderHistory(); app.chart.render(); this._initTableDelegation(); }
   
   onDateChange(){
-    const dob=$('#childDOB').value, ex=$('#examDate').value, gender=app.profiles.getCurrent().gender||'male';
+    const dob=$('#childDOB')?.value||'', ex=$('#examDate')?.value||'', gender=app.profiles.getCurrent().gender||'male';
     app.validator.date(ex,dob);
     if(dob&&ex&&toDate(ex)>=toDate(dob)){
       const age=calcAge(dob,ex), std=MedicalCalc.getStd(age,gender).toFixed(2);
-      $('#liveHintBar').innerHTML=`参考: ${age}岁(${gender==='female'?'女孩':'男孩'}), 同龄标准 ${std} mm`;
-      $('#liveHintBar').style.display='block';
-    } else $('#liveHintBar').style.display='none';
+      const bar=$('#liveHintBar'); if(bar){ bar.innerHTML=`参考: ${age}岁(${gender==='female'?'女孩':'男孩'}), 同龄标准 ${std} mm`; bar.style.display='block'; }
+    } else { const bar=$('#liveHintBar'); if(bar) bar.style.display='none'; }
   }
   
   calcSE(){
-    const rSE=MedicalCalc.se($('#rSph').value,$('#rCyl').value);
-    const lSE=MedicalCalc.se($('#lSph').value,$('#lCyl').value);
-    $('#rSEDisplay').textContent=rSE!==null?`等效球镜 SE: ${formatPowerD(rSE)} (${rSE})`:'';
-    $('#lSEDisplay').textContent=lSE!==null?`等效球镜 SE: ${formatPowerD(lSE)} (${lSE})`:'';
+    const rSE=MedicalCalc.se($('#rSph')?.value,$('#rCyl')?.value);
+    const lSE=MedicalCalc.se($('#lSph')?.value,$('#lCyl')?.value);
+    const rd=$('#rSEDisplay'), ld=$('#lSEDisplay');
+    if(rd) rd.textContent=rSE!==null?`等效球镜 SE: ${formatPowerD(rSE)} (${rSE})`:'';
+    if(ld) ld.textContent=lSE!==null?`等效球镜 SE: ${formatPowerD(lSE)} (${lSE})`:'';
   }
   
   clearInputs(){
-    ['rAL','rSph','rCyl','lAL','lSph','lCyl'].forEach(id=>{ const e=$(`#${id}`); e.value=''; e.classList.remove('input-error'); });
-    ['rALHint','rSphHint','rCylHint','lALHint','lSphHint','lCylHint'].forEach(id=>{ const e=$(`#${id}`); e.textContent=''; e.className='field-hint ok'; });
-    $('#rSEDisplay').textContent=''; $('#lSEDisplay').textContent='';
+    ['rAL','rSph','rCyl','lAL','lSph','lCyl'].forEach(id=>{ const e=$(`#${id}`); if(e){ e.value=''; e.classList.remove('input-error'); } });
+    ['rALHint','rSphHint','rCylHint','lALHint','lSphHint','lCylHint'].forEach(id=>{ const e=$(`#${id}`); if(e){ e.textContent=''; e.className='field-hint ok'; } });
+    const rd=$('#rSEDisplay'), ld=$('#lSEDisplay'); if(rd) rd.textContent=''; if(ld) ld.textContent='';
   }
   
   renderOverview(){
@@ -2471,7 +2507,7 @@ class ThemeManager {
 class PrivacyManager {
   async init(){
     const agreed=await app.storage.getMeta('privacyAgreed');
-    if(!agreed){ $('#privacyModal').classList.add('active'); $('#privacyAgree').onchange=()=>{$('#privacyConfirm').disabled=!$('#privacyAgree').checked;}; $('#privacyConfirm').onclick=()=>{ app.storage.setMeta('privacyAgreed',true); $('#privacyModal').classList.remove('active'); }; }
+    if(!agreed){ const modal=$('#privacyModal'), agree=$('#privacyAgree'), confirm=$('#privacyConfirm'); if(modal) modal.classList.add('active'); if(agree&&confirm) agree.onchange=()=>{confirm.disabled=!agree.checked;}; if(confirm) confirm.onclick=()=>{ app.storage.setMeta('privacyAgreed',true); if(modal) modal.classList.remove('active'); }; }
   }
 }
 
@@ -2745,6 +2781,10 @@ const app = {
   async init(){
     ErrorBoundary.init(); // 最先挂载全局错误捕获
     await this.storage.init();
+    try{
+      if('serviceWorker' in navigator){ const regs=await navigator.serviceWorker.getRegistrations(); regs.forEach(r=>r.unregister().catch(()=>{})); }
+      if(window.caches){ const keys=await caches.keys(); keys.filter(k=>/^cpro-/i.test(k)).forEach(k=>caches.delete(k).catch(()=>{})); }
+    }catch(e){ console.warn('[PWA] cleanup:', e); }
     if($('#versionPill')) $('#versionPill').textContent='V'+CONFIG.APP_VERSION;
     this.profiles=new ProfileManager(this.storage);
     await this.profiles.init();
@@ -2759,7 +2799,7 @@ const app = {
     this.noti.auto();
     this.history._updateUI();
     Confirm.init();
-    this.pwa.init();
+    // this.pwa.init(); // 朋友实测版先关闭 PWA，避免旧 Service Worker 缓存导致手机端加载旧代码
     this.ocr.initDrop();
 
     // 首次引导
@@ -2798,6 +2838,7 @@ const app = {
   }
 };
 
+document.addEventListener('submit', function(e){ e.preventDefault(); return false; }, true);
 window.clearProApp = app;
 window.addEventListener('DOMContentLoaded', () => { window.app=app; app.init(); });
 </script>
